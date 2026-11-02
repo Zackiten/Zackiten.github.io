@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zaki — Builder, Educator & Founder | zackten.me</title>
+  <meta name="description" content="Zaki — founder of AlifSchool (AI education) and Hiigsi ICT (tech agency). Building, teaching, and sharing.">
+  <meta name="author" content="Zaki">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://zackten.me/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zackten.me/">
+  <meta property="og:title" content="Zaki — Builder, Educator & Founder">
+  <meta property="og:description" content="Founder of AlifSchool & Hiigsi ICT. Teaching people to build with AI and delivering tech solutions.">
+  <meta property="og:site_name" content="Zackten.me">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://zackten.me/">
+  <meta name="twitter:title" content="Zaki — Builder, Educator & Founder">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2228%22 fill=%22%23141414%22/><text y=%2272%22 x=%2250%22 text-anchor=%22middle%22 font-family=%22Inter,sans-serif%22 font-weight=%22800%22 font-size=%2256%22 fill=%22%23ffffff%22>Z</text></svg>">
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── Reset ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #ffffff;
+      color: #141414;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; background: none; border: none; cursor: pointer; color: inherit; }
+
+    /* ── Layout ─────────────────────────────────────────────── */
+    .wrap {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 clamp(24px, 6vw, 48px);
+    }
+
+    /* ── Page ───────────────────────────────────────────────── */
+    main {
+      flex: 1;
+      padding-top: clamp(48px, 9vh, 88px);
+      padding-bottom: clamp(80px, 12vh, 120px);
+    }
+
+    /* ── Nav ────────────────────────────────────────────────── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: clamp(52px, 9vh, 96px);
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-sq {
+      width: 30px; height: 30px;
+      border-radius: 8px;
+      background: #141414;
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 15px;
+    }
+
+    .avail {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #059669;
+      background: #ecfdf5;
+      border: 1px solid #d1fae5;
+      padding: 5px 13px;
+      border-radius: 9999px;
+    }
+
+    .avail-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .avail-dot::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      background: rgba(16,185,129,0.35);
+      animation: ping 2s infinite;
+    }
+
+    @keyframes ping {
+      0%   { transform: scale(1); opacity: .8; }
+      60%  { transform: scale(2); opacity: 0; }
+      100% { transform: scale(1); opacity: 0; }
+    }
+
+    /* ── Hero text ──────────────────────────────────────────── */
+    .hero { display: flex; flex-direction: column; gap: clamp(22px, 3.5vh, 30px); }
+
+    .greeting {
+      font-size: clamp(2.4rem, 6.5vw, 4rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .wave {
+      display: inline-block;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      animation: wave 2.4s ease-in-out infinite;
+      transform-origin: 70% 70%;
+    }
+
+    @keyframes wave {
+      0%   { transform: rotate(0deg); }
+      10%  { transform: rotate(14deg); }
+      20%  { transform: rotate(-8deg); }
+      30%  { transform: rotate(14deg); }
+      40%  { transform: rotate(-4deg); }
+      50%  { transform: rotate(10deg); }
+      60%  { transform: rotate(0deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    .stmt {
+      font-size: clamp(1.25rem, 3.5vw, 2rem);
+      font-weight: 500;
+      line-height: 1.5;
+      letter-spacing: -0.025em;
+      color: #262626;
+    }
+
+    /* ── Inline pill ────────────────────────────────────────── */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      vertical-align: middle;
+      padding: 4px 13px;
+      margin: 0 3px;
+      background: #f4f4f5;
+      border: 1px solid #e4e4e7;
+      border-radius: 9999px;
+      font-size: .88em;
+      font-weight: 600;
+      color: #141414;
+      line-height: 1.2;
+      cursor: pointer;
+      position: relative;
+      transition: background .15s, border-color .15s, transform .15s;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    .pill:hover { background: #ebebeb; border-color: #d4d4d8; }
+
+    .pill:active { transform: scale(.94); background: #e0e0e2; }
+
+    /* click ripple */
+    .pill .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(0,0,0,.12);
+      transform: scale(0);
+      animation: ripple .45s linear;
+      pointer-events: none;
+    }
+
+    @keyframes ripple {
+      to { transform: scale(4); opacity: 0; }
+    }
+
+    /* ── Popup card (shown on pill click) ───────────────────── */
+    .popup-card {
+      position: fixed;
+      z-index: 900;
+      background: #ffffff;
+      border: 1px solid #e4e4e7;
+      border-radius: 20px;
+      padding: 24px 26px;
+      max-width: 320px;
+      width: calc(100vw - 48px);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(8px) scale(.97);
+      transition: opacity .22s cubic-bezier(.4,0,.2,1), transform .22s cubic-bezier(.4,0,.2,1);
+    }
+
+    .popup-card.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .popup-card h4 {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .popup-card p {
+      font-size: 13.5px;
+      color: #555;
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    .popup-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #141414;
+      background: #f4f4f5;
+      border: 1px solid #e4e4e7;
+      border-radius: 9999px;
+      padding: 6px 14px;
+      transition: background .15s, border-color .15s;
+    }
+
+    .popup-link:hover { background: #ebebeb; border-color: #d4d4d8; }
+
+    .popup-close {
+      position: absolute;
+      top: 12px; right: 12px;
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      background: #f4f4f5;
+      border: 1px solid #e4e4e7;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px;
+      color: #888;
+      cursor: pointer;
+      transition: background .15s;
+    }
+
+    .popup-close:hover { background: #ebebeb; color: #141414; }
+
+    /* ── Social row ─────────────────────────────────────────── */
+    .social-label {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      font-weight: 400;
+      color: #64748b;
+      letter-spacing: -0.015em;
+      margin-bottom: 12px;
+    }
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 17px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 9999px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #334155;
+      transition: background .15s, border-color .15s, transform .15s;
+      position: relative;
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .social-pill svg {
+      width: 16px; height: 16px;
+      fill: currentColor;
+      flex-shrink: 0;
+      transition: transform .15s;
+    }
+
+    .social-pill:hover {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+      color: #141414;
+    }
+
+    .social-pill:hover svg { transform: scale(1.12); }
+    .social-pill:active { transform: scale(.94); background: #e2e8f0; }
+
+    /* social brand colors on hover */
+    .sp-x:hover      { background: #000; border-color: #000; color: #fff; }
+    .sp-ig:hover     { background: radial-gradient(circle at 30% 110%, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); border-color: transparent; color: #fff; }
+    .sp-tt:hover     { background: #010101; border-color: #010101; color: #fff; }
+    .sp-yt:hover     { background: #FF0000; border-color: #FF0000; color: #fff; }
+
+    /* ── Divider ────────────────────────────────────────────── */
+    .divider {
+      border: none;
+      border-top: 1px solid #f0f0f0;
+      margin: clamp(32px, 5vh, 48px) 0;
+    }
+
+    /* ── Footer ─────────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid #f0f0f0;
+      padding: 24px clamp(24px, 6vw, 48px);
+      font-size: 13px;
+      color: #aaa;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    footer a { color: #888; transition: color .15s; }
+    footer a:hover { color: #141414; }
+
+    /* ── Overlay backdrop (dismiss popups) ──────────────────── */
+    #backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 800;
+      display: none;
+    }
+
+    #backdrop.on { display: block; }
+
+    /* ── Responsive ─────────────────────────────────────────── */
+    @media (max-width: 560px) {
+      .greeting { gap: 8px; }
+      .stmt { line-height: 1.55; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Invisible backdrop to close popups on outside click -->
+  <div id="backdrop"></div>
+
+  <main>
+    <div class="wrap">
+
+      <!-- Nav -->
+      <nav>
+        <a href="#" class="logo">
+          <span class="logo-sq">Z</span>
+          <span>zackten.me</span>
+        </a>
+        <div class="avail">
+          <span class="avail-dot"></span>
+          <span>Available</span>
+        </div>
+      </nav>
+
+      <!-- Hero -->
+      <div class="hero">
+
+        <!-- Greeting -->
+        <h1 class="greeting">
+          Hi, my name is Zaki <span class="wave">👋</span>
+        </h1>
+
+        <!-- Statement -->
+        <div class="stmt">
+          I run
+          <button class="pill" data-popup="alif">
+            <span>🎓</span> AlifSchool
+          </button>
+          where I teach people to build with AI<br>
+          and
+          <button class="pill" data-popup="hiigsi">
+            <span>🏢</span> Hiigsi ICT
+          </button>
+          for clients who need sites,<br>systems &amp; apps
+        </div>
+
+        <!-- Social -->
+        <div>
+          <div class="social-label">I also post regularly on</div>
+          <div class="social-row">
+
+            <!-- X -->
+            <a href="https://x.com" target="_blank" rel="noopener" class="social-pill sp-x" aria-label="X">
+              <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              <span>X</span>
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="social-pill sp-ig" aria-label="Instagram">
+              <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+              <span>Instagram</span>
+            </a>
+
+            <!-- TikTok -->
+            <a href="https://tiktok.com" target="_blank" rel="noopener" class="social-pill sp-tt" aria-label="TikTok">
+              <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.29 6.29 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.22 8.22 0 004.81 1.55V6.79a4.85 4.85 0 01-1.04-.1z"/></svg>
+              <span>TikTok</span>
+            </a>
+
+            <!-- YouTube -->
+            <a href="https://youtube.com" target="_blank" rel="noopener" class="social-pill sp-yt" aria-label="YouTube">
+              <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              <span>YouTube</span>
+            </a>
+
+          </div>
+        </div>
+
+      </div><!-- /hero -->
+
+    </div><!-- /wrap -->
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <span>© 2025 Zaki</span>
+    <a href="mailto:hello@zackten.me">hello@zackten.me</a>
+  </footer>
+
+  <!-- ── AlifSchool popup ──────────────────────────────────── -->
+  <div class="popup-card" id="popup-alif" role="dialog" aria-label="AlifSchool">
+    <button class="popup-close" data-close="alif" aria-label="Close">✕</button>
+    <h4>🎓 AlifSchool</h4>
+    <p>An AI education platform teaching people how to build real products with AI — from idea to launch. Courses, coaching &amp; live sessions.</p>
+    <a href="https://alifschool.com" target="_blank" rel="noopener" class="popup-link">
+      Visit AlifSchool →
+    </a>
+  </div>
+
+  <!-- ── Hiigsi ICT popup ──────────────────────────────────── -->
+  <div class="popup-card" id="popup-hiigsi" role="dialog" aria-label="Hiigsi ICT">
+    <button class="popup-close" data-close="hiigsi" aria-label="Close">✕</button>
+    <h4>🏢 Hiigsi ICT</h4>
+    <p>A tech agency delivering websites, systems &amp; custom apps for clients. We handle everything from design to deployment.</p>
+    <a href="https://hiigsi.com" target="_blank" rel="noopener" class="popup-link">
+      Visit Hiigsi ICT →
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      // ── Ripple on pill click ─────────────────────────────────
+      document.querySelectorAll('.pill').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          var r = document.createElement('span');
+          r.className = 'ripple';
+          var rect = btn.getBoundingClientRect();
+          var size = Math.max(rect.width, rect.height);
+          r.style.cssText = 'width:' + size + 'px;height:' + size + 'px;' +
+            'left:' + (e.clientX - rect.left - size / 2) + 'px;' +
+            'top:' + (e.clientY - rect.top - size / 2) + 'px;';
+          btn.appendChild(r);
+          r.addEventListener('animationend', function () { r.remove(); });
+        });
+      });
+
+      // ── Popup positioning & toggling ─────────────────────────
+      var backdrop = document.getElementById('backdrop');
+      var activePopup = null;
+
+      function openPopup(key, triggerEl) {
+        closeAll();
+        var card = document.getElementById('popup-' + key);
+        if (!card) return;
+
+        // Position near the pill
+        var rect = triggerEl.getBoundingClientRect();
+        var cardW = Math.min(320, window.innerWidth - 48);
+        var left = rect.left + window.scrollX;
+        var top  = rect.bottom + window.scrollY + 10;
+
+        // Clamp so it doesn't bleed off screen
+        if (left + cardW > window.innerWidth - 16) {
+          left = window.innerWidth - cardW - 16;
+        }
+        if (left < 16) left = 16;
+
+        card.style.left = left + 'px';
+        card.style.top  = top + 'px';
+        card.style.maxWidth = cardW + 'px';
+
+        requestAnimationFrame(function () {
+          card.classList.add('show');
+        });
+
+        backdrop.classList.add('on');
+        activePopup = key;
+      }
+
+      function closeAll() {
+        document.querySelectorAll('.popup-card.show').forEach(function (c) {
+          c.classList.remove('show');
+        });
+        backdrop.classList.remove('on');
+        activePopup = null;
+      }
+
+      // Open on pill click
+      document.querySelectorAll('[data-popup]').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var key = btn.dataset.popup;
+          if (activePopup === key) { closeAll(); return; }
+          openPopup(key, btn);
+        });
+      });
+
+      // Close buttons inside popups
+      document.querySelectorAll('[data-close]').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          closeAll();
+        });
+      });
+
+      // Backdrop click closes all
+      backdrop.addEventListener('click', closeAll);
+
+      // ESC key
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeAll();
+      });
+    })();
+  </script>
+
+</body>
+</html>
