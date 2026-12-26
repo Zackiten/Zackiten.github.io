@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -18,7 +18,20 @@
   <meta name="twitter:title" content="Zaki — Builder, Educator & Founder">
 
   <!-- Favicon -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2228%22 fill=%22%23141414%22/><text y=%2272%22 x=%2250%22 text-anchor=%22middle%22 font-family=%22Inter,sans-serif%22 font-weight=%22800%22 font-size=%2256%22 fill=%22%23ffffff%22>Z</text></svg>">
+  <link rel="icon" type="image/png" href="image.png">
+  <link rel="apple-touch-icon" href="image.png">
+
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('zackten-theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.dataset.theme = savedTheme;
+        document.documentElement.style.colorScheme = savedTheme;
+      }
+    } catch (error) {
+      console.warn('Unable to read the saved theme preference.', error);
+    }
+  </script>
 
   <!-- Inter Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,10 +55,21 @@
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
+      transition: background-color .3s ease, color .3s ease;
     }
 
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; background: none; border: none; cursor: pointer; color: inherit; }
+
+    html[data-theme="dark"] {
+      background: #0f0f14;
+      color: #f8fafc;
+    }
+
+    html[data-theme="dark"] body {
+      background: #0f0f14;
+      color: #f8fafc;
+    }
 
     /* ── Layout ─────────────────────────────────────────────── */
     .wrap {
@@ -88,6 +112,60 @@
       font-weight: 800; font-size: 15px;
     }
 
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .theme-toggle {
+      position: relative;
+      display: inline-grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border: 1px solid #e4e4e7;
+      border-radius: 50%;
+      background: #fff;
+      color: #141414;
+      transition: background .25s ease, border-color .25s ease, color .25s ease, transform .25s ease;
+    }
+
+    .theme-toggle:hover {
+      transform: rotate(-8deg);
+      border-color: #cbd5e1;
+    }
+
+    .theme-toggle:focus-visible {
+      outline: 3px solid #6366f1;
+      outline-offset: 3px;
+    }
+
+    .theme-icon {
+      position: absolute;
+      width: 19px;
+      height: 19px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: opacity .25s ease, transform .35s cubic-bezier(.2,.8,.2,1);
+    }
+
+    .icon-sun { opacity: 1; transform: rotate(0) scale(1); }
+    .icon-moon { opacity: 0; transform: rotate(-90deg) scale(.65); }
+
+    html[data-theme="dark"] .theme-toggle {
+      border-color: #2a2a3e;
+      background: #1a1a2e;
+      color: #f8fafc;
+    }
+
+    html[data-theme="dark"] .theme-toggle:hover { border-color: #6366f1; }
+    html[data-theme="dark"] .icon-sun { opacity: 0; transform: rotate(90deg) scale(.65); }
+    html[data-theme="dark"] .icon-moon { opacity: 1; transform: rotate(0) scale(1); }
+
     .avail {
       display: inline-flex;
       align-items: center;
@@ -123,6 +201,50 @@
       60%  { transform: scale(2); opacity: 0; }
       100% { transform: scale(1); opacity: 0; }
     }
+
+    .avatar-box {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 8px;
+    }
+
+    .avatar-img {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #141414;
+      background: #f4f4f5;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s ease;
+    }
+
+    .avatar-img:hover {
+      transform: scale(1.04);
+    }
+
+    .avatar-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #059669;
+      background: #ecfdf5;
+      border: 1px solid #d1fae5;
+      padding: 6px 14px;
+      border-radius: 9999px;
+    }
+
+    .avatar-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+    }
+
+    .sp-mail:hover { background: #0052ff; border-color: #0052ff; color: #fff; }
 
     /* ── Hero text ──────────────────────────────────────────── */
     .hero { display: flex; flex-direction: column; gap: clamp(22px, 3.5vh, 30px); }
@@ -366,6 +488,80 @@
     @media (max-width: 560px) {
       .greeting { gap: 8px; }
       .stmt { line-height: 1.55; }
+      .nav-actions { gap: 8px; }
+      .theme-toggle { width: 38px; height: 38px; }
+    }
+
+    html[data-theme="dark"] .logo-sq {
+      background: #f8fafc;
+      color: #0f0f14;
+    }
+
+    html[data-theme="dark"] .avatar-img {
+      border-color: #f8fafc;
+      background: #1a1a2e;
+    }
+
+    html[data-theme="dark"] .stmt { color: #cbd5e1; }
+
+    html[data-theme="dark"] .pill {
+      background: #1a1a2e;
+      border-color: #2a2a3e;
+      color: #f8fafc;
+    }
+
+    html[data-theme="dark"] .pill:hover {
+      background: #22223c;
+      border-color: #6366f1;
+    }
+
+    html[data-theme="dark"] .popup-card {
+      background: #1a1a2e;
+      border-color: #2a2a3e;
+      color: #f8fafc;
+    }
+
+    html[data-theme="dark"] .popup-card p,
+    html[data-theme="dark"] .social-label { color: #94a3b8; }
+
+    html[data-theme="dark"] .popup-link,
+    html[data-theme="dark"] .popup-close {
+      background: #22223c;
+      border-color: #2a2a3e;
+      color: #f8fafc;
+    }
+
+    html[data-theme="dark"] .popup-link:hover,
+    html[data-theme="dark"] .popup-close:hover {
+      background: #2a2a3e;
+      border-color: #6366f1;
+    }
+
+    html[data-theme="dark"] .social-pill {
+      background: #1a1a2e;
+      border-color: #2a2a3e;
+      color: #cbd5e1;
+    }
+
+    html[data-theme="dark"] .social-pill:hover {
+      border-color: #6366f1;
+      color: #f8fafc;
+    }
+
+    html[data-theme="dark"] .divider,
+    html[data-theme="dark"] footer { border-color: #2a2a3e; }
+
+    html[data-theme="dark"] footer { color: #94a3b8; }
+    html[data-theme="dark"] footer a { color: #cbd5e1; }
+    html[data-theme="dark"] footer a:hover { color: #a5b4fc; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
     }
   </style>
 </head>
@@ -383,14 +579,41 @@
           <span class="logo-sq">Z</span>
           <span>zackten.me</span>
         </a>
-        <div class="avail">
-          <span class="avail-dot"></span>
-          <span>Available</span>
+        <div class="nav-actions">
+          <button
+            class="theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="Switch to dark mode"
+            aria-pressed="false"
+            title="Switch to dark mode"
+          >
+            <svg class="theme-icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+            </svg>
+            <svg class="theme-icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path>
+            </svg>
+          </button>
+          <div class="avail">
+            <span class="avail-dot"></span>
+            <span>Available</span>
+          </div>
         </div>
       </nav>
 
       <!-- Hero -->
       <div class="hero">
+
+        <!-- Avatar in center/top -->
+        <div class="avatar-box">
+          <img src="image.png" alt="Zaki Abdullahi" class="avatar-img" width="400" height="400" />
+          <div class="avatar-badge">
+            <span class="avatar-badge-dot"></span>
+            <span>Available for projects</span>
+          </div>
+        </div>
 
         <!-- Greeting -->
         <h1 class="greeting">
@@ -440,6 +663,12 @@
               <span>YouTube</span>
             </a>
 
+            <!-- Direct Email -->
+            <a href="mailto:zakaabdulaahi@gmail.com" class="social-pill sp-mail" aria-label="Email Zaki">
+              <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+              <span>zakaabdulaahi@gmail.com</span>
+            </a>
+
           </div>
         </div>
 
@@ -450,8 +679,8 @@
 
   <!-- Footer -->
   <footer>
-    <span>© 2025 Zaki</span>
-    <a href="mailto:hello@zackten.me">hello@zackten.me</a>
+    <span>© 2026 Zaki</span>
+    <a href="mailto:zakaabdulaahi@gmail.com">zakaabdulaahi@gmail.com</a>
   </footer>
 
   <!-- ── AlifSchool popup ──────────────────────────────────── -->
@@ -476,6 +705,30 @@
 
   <script>
     (function () {
+      // ── Saved light/dark theme ────────────────────────────────
+      var themeToggle = document.getElementById('theme-toggle');
+
+      function applyTheme(theme) {
+        var isDark = theme === 'dark';
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+        themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        themeToggle.setAttribute('aria-pressed', String(isDark));
+        themeToggle.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+      }
+
+      applyTheme(document.documentElement.dataset.theme || 'light');
+
+      themeToggle.addEventListener('click', function () {
+        var nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        applyTheme(nextTheme);
+        try {
+          localStorage.setItem('zackten-theme', nextTheme);
+        } catch (error) {
+          console.warn('Unable to save the theme preference.', error);
+        }
+      });
+
       // ── Ripple on pill click ─────────────────────────────────
       document.querySelectorAll('.pill').forEach(function (btn) {
         btn.addEventListener('click', function (e) {

@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+:root {
+  --font-inter: 'Inter', -apple-system, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  --blue: #0052ff;
+  --blue-active: #003ecc;
+  --ink: #0a0b0d;
+  --body: #5b616e;
+  --muted: #7c828a;
+  --muted-soft: #a8acb3;
+  --hairline: #dee1e6;
+  --hairline-soft: #eef0f3;
+  --canvas: #ffffff;
+  --surface-soft: #f7f7f7;
+  --surface-strong: #eef0f3;
+  --dark: #0a0b0d;
+  --dark-elevated: #16181c;
+  --on-dark: #ffffff;
+  --on-dark-soft: #a8acb3;
+  --semantic-up: #05b169;
+  --semantic-down: #cf202f;
+  --accent-yellow: #f4b000;
+}
+
+@theme {
+  --color-blue-coinbase: #0052ff;
+  --color-blue-active: #003ecc;
+  --color-ink: #0a0b0d;
+  --color-body-text: #5b616e;
+  --color-muted: #7c828a;
+  --color-hairline: #dee1e6;
+  --color-hairline-soft: #eef0f3;
+  --color-surface-soft: #f7f7f7;
+  --color-surface-strong: #eef0f3;
+  --color-dark: #0a0b0d;
+  --color-dark-elevated: #16181c;
+  --color-semantic-up: #05b169;
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-inter);
+  background-color: var(--canvas);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Custom Coinbase pill and card styling */
+.cb-pill {
+  border-radius: 9999px;
+}
+
+.cb-card {
+  border-radius: 24px;
+}
+
+.cb-mono {
+  font-family: var(--font-mono);
+}
+
+/* Scroll reveal helper */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
